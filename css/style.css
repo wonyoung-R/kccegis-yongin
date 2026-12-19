@@ -2336,3 +2336,180 @@ summary:focus-visible,
     opacity: 1 !important;
   }
 }
+
+/* Winter camp */
+body:has(.camp[open]) {
+  overflow: hidden;
+}
+body:has(.camp[open]) .mobile-cta {
+  visibility: hidden;
+}
+.camp {
+  width: min(94vw, 520px, max(300px, 60dvh - 48px));
+  max-width: 94vw;
+  max-height: 94dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: #edf4fc;
+  color: #0c244e;
+  overscroll-behavior: contain;
+  container-type: inline-size;
+}
+.camp::backdrop {
+  background: rgb(3 14 33 / 68%);
+}
+.camp img {
+  width: 100%;
+  height: auto;
+}
+.camp button {
+  min-height: 44px;
+  background: transparent;
+}
+.camp .camp-close {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  border-radius: 50%;
+  width: 44px;
+  font: 26px/1 Arial, sans-serif;
+}
+.camp-call {
+  display: block;
+  padding: 3cqw 7cqw;
+  background: #9cdeff;
+  font-size: clamp(13px, 3.4cqw, 16px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.camp-call strong {
+  display: flex;
+  align-items: center;
+  gap: 4cqw;
+  margin-top: 1cqw;
+  font: 700 13cqw/1 Barlow, Pretendard, sans-serif;
+  letter-spacing: -0.02em;
+}
+.camp-call span {
+  font: 700 6cqw/1 Pretendard, sans-serif;
+}
+.camp-call:hover,
+.camp-call:active {
+  background: #79d0fc;
+}
+.camp form {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4cqw;
+  background: white;
+  font-size: 14px;
+}
+.camp :focus-visible {
+  outline: 2px solid #0057a8;
+  outline-offset: -4px;
+}
+.camp .camp-close:focus-visible {
+  outline: 1px solid #6686ab;
+  outline-offset: -7px;
+}
+@media print {
+  .camp {
+    display: none;
+  }
+}
+.camp-photo,
+.camp-info {
+  display: none;
+}
+@media screen and (min-width: 801px) {
+  .camp[open] {
+    display: grid;
+    width: min(900px, 94vw);
+    grid-template-columns: 42% 58%;
+  }
+  .camp > img {
+    display: none;
+  }
+  .camp-photo {
+    display: block;
+    position: relative;
+    grid-row: 1 / 3;
+    overflow: hidden;
+  }
+  /* Frame the lower-left photo of the same 1080 × 1456 poster. */
+  .camp-photo::before {
+    content: "";
+    position: absolute;
+    width: 222%;
+    aspect-ratio: 1080 / 1456;
+    left: -7%;
+    bottom: -5.7cqw;
+    background: url("../assets/images/winter-camp-2026-27.webp") center / cover;
+  }
+  .camp-info {
+    display: block;
+    padding: 3cqw 4cqw;
+    line-height: 1.3;
+  }
+  .camp-brand {
+    display: flex;
+    align-items: center;
+    gap: 1.4cqw;
+    font: 700 3.3cqw/1 Barlow, sans-serif;
+    color: #0656ab;
+  }
+  .camp-brand img {
+    width: 7cqw;
+  }
+  .camp-brand b,
+  .camp-info p {
+    color: #007eb8;
+  }
+  .camp-info h2 {
+    margin: 1.6cqw 0 0.5cqw;
+    font-size: 5cqw;
+    letter-spacing: -0.06em;
+    font-weight: 900;
+  }
+  .camp-info p {
+    font-size: 2.4cqw;
+    font-weight: 750;
+  }
+  .camp-info dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1cqw 3cqw;
+    background: white;
+    padding: 2cqw 2.5cqw;
+    border-radius: 14px;
+    margin: 2.5cqw 0 2cqw;
+    font-size: 2.1cqw;
+    font-weight: 750;
+  }
+  .camp-info dt {
+    color: #0656ab;
+  }
+  .camp-info dd {
+    margin: 0;
+  }
+  .camp-classes {
+    font-size: 1.95cqw;
+    font-weight: 700;
+  }
+  .camp-call {
+    padding: 1.6cqw 4cqw;
+  }
+  .camp-call strong {
+    margin-top: 0.3cqw;
+    font-size: 6.4cqw;
+    gap: 2cqw;
+  }
+  .camp-call span {
+    font-size: 3.2cqw;
+  }
+  .camp form {
+    grid-column: 1 / -1;
+    padding: 0 2cqw;
+  }
+}

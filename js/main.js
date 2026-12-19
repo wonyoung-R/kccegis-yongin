@@ -117,6 +117,48 @@
     if (document.hidden) video.pause();
     else resumeVisibleVideo();
   });
+  const camp = $(".camp");
+  const campKey = "winter-camp-2026-27";
+  const campEnd = Date.parse("2026-12-29T00:00:00+09:00");
+  function koreaDay() {
+    return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  }
+  function showCamp() {
+    if (Date.now() < Date.parse("2026-11-30T00:00:00+09:00") ||
+        Date.now() >= campEnd || menu.open || document.hidden) return;
+    try {
+      if (sessionStorage.getItem(campKey) ||
+          localStorage.getItem(campKey) === koreaDay()) return;
+    } catch {
+      // Private browsing may disable storage.
+    }
+    camp.showModal();
+    try {
+      sessionStorage.setItem(campKey, "shown");
+    } catch {}
+    let expiry;
+    function checkExpiry() {
+      const remaining = campEnd - Date.now();
+      if (remaining <= 0) camp.close();
+      else expiry = setTimeout(checkExpiry, Math.min(remaining, 86400000));
+    }
+    checkExpiry();
+    camp.addEventListener("close", () => {
+      clearTimeout(expiry);
+      if (camp.returnValue === "today") {
+        try {
+          localStorage.setItem(campKey, koreaDay());
+          sessionStorage.removeItem(campKey);
+        } catch {}
+      }
+    }, { once: true });
+  }
+  $(".camp-close").addEventListener("click", () => camp.close());
+  camp.addEventListener("click", (event) => {
+    if (event.target === camp) camp.close();
+  });
+  if (camp.showModal) setTimeout(showCamp, 1000);
+
   function closeMenu() {
     if (menu.open) menu.close();
   }
